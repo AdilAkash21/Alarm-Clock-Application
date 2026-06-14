@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>New Alarm</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="app-header">
+            <h1>New Alarm</h1>
+        </header>
+        
+        <main class="pages">
+            <div class="time-picker">
+                <div class="time-display">
+                    <input type="number" id="hour" min="1" max="12" value="07" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+                    <span>:</span>
+                    <input type="number" id="minute" min="0" max="59" value="00" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+                </div>
+                <div class="am-pm-toggle">
+                    <button type="button" class="active" data-value="AM">AM</button>
+                    <button type="button" data-value="PM">PM</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Repeat</label>
+                <div class="day-selector">
+                    <button type="button" data-day="Mon">M</button>
+                    <button type="button" data-day="Tue">T</button>
+                    <button type="button" data-day="Wed">W</button>
+                    <button type="button" data-day="Thu">T</button>
+                    <button type="button" data-day="Fri">F</button>
+                    <button type="button" data-day="Sat">S</button>
+                    <button type="button" data-day="Sun">S</button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Label</label>
+                <input type="text" id="alarm-label" placeholder="e.g. Morning Workout" maxlength="30">
+            </div>
+            
+            <div class="form-group">
+                <label>Sound</label>
+                <select id="alarm-sound">
+                    <option value="beep">Classic Beep</option>
+                    <option value="chime">Chime</option>
+                    <option value="digital">Digital</option>
+                    <option value="melody">Morning Melody</option>
+                </select>
+                <button type="button" class="sound-preview-btn">Preview</button>
+            </div>
+            
+            <div class="form-group toggle-row">
+                <label>Snooze</label>
+                <label class="switch">
+                    <input type="checkbox" id="snooze-toggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            
+            <button type="button" class="btn-primary" id="save-alarm-btn">Save Alarm</button>
+            <a href="../index.html" class="btn-text">Cancel</a>
+        </main>
+        
+        <nav class="bottom-nav">
+            <a href="../index.html" class="nav-item">
+                <span class="nav-icon">⏰</span>
+                <span class="nav-label">Alarms</span>
+            </a>
+            <a href="world.html" class="nav-item">
+                <span class="nav-icon">🌍</span>
+                <span class="nav-label">World</span>
+            </a>
+            <a href="stopwatch.html" class="nav-item">
+                <span class="nav-icon">⏱</span>
+                <span class="nav-label">Stopwatch</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Settings</span>
+            </a>
+        </nav>
+    </div>
+    
+    <div id="alarm-modal" class="modal">
+        <div class="modal-content">
+            <div class="alarm-ring-icon">⏰</div>
+            <h2 id="ring-label">Wake Up!</h2>
+            <p id="ring-time">07:00 AM</p>
+                <div class="modal-actions">
+                <button class="btn-snooze">Snooze</button>
+                <button class="btn-stop">Stop</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../js/app.js"></script>
+</body>
+</html>
